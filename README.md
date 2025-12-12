@@ -1,8 +1,8 @@
-# The Sports Hub v1.0
+The Sports Hub
 
-A Frontend Take-Home Assessment Implementation
+Lightweight React + Vite frontend for browsing football matches and match details.
 
-A production-quality, pixel-perfect React application built as part of the Senior Frontend Developer assessment. The project implements the full UI and functionality for "The Sports Hub" based on the provided Figma design and the public SportsDB API.
+This project is a frontend client that consumes TheSportsDB public API to display upcoming/last matches, live-like updates (via polling), and detailed match pages. It demonstrates a component-driven architecture, reusable hooks, and Tailwind-based styling.
 
 ---
 
@@ -11,65 +11,109 @@ A production-quality, pixel-perfect React application built as part of the Senio
 - Overview
 - Features
 - Tech Stack
-- Architecture
-- API Usage
-- Installation
-- Running the Project
+- Getting Started
+- Available Scripts
+- Configuration
 - Project Structure
-- Deployment
-- Notes and Considerations
+- Contributing
+- License
 
 ---
 
 ## Overview
 
-The Sports Hub is a standalone frontend client that reproduces the provided Figma design with pixel-perfect accuracy. It provides real-time-like match updates, a fixtures dashboard, and a detailed match view powered by TheSportsDB API.
-
-The project was implemented with attention to UI fidelity, code structure, component reusability, and best practices such as separation of concerns and reusable hooks.
-
----
+The app provides a fixtures dashboard (live/upcoming), league/team filtering, and detailed match pages including an events timeline and summaries. It is implemented in TypeScript with a focus on maintainability and UI fidelity.
 
 ## Features
 
-### 1. Fixtures Dashboard
-
-- Live and upcoming fixtures fetched from TheSportsDB API
-- Dynamic scoreboard layout fully matching the Figma design
-- Sidebar navigation and top tabs (Live, Matches, Standings)
-- 15–20 second polling mechanism for simulated live updates
-- Clean unmount cleanup for polling intervals
-- Fully responsive Tailwind-based layout according to the design system
-
-### 2. Match Details Page
-
-- Dynamic routing: `/match/:eventId`
-- Detailed match data fetched via event lookup endpoint
-- Head-to-head score header matching Figma spacing, typography, and layout
-- Vertical events timeline (goals, cards, substitutions)
-- Componentized event blocks mirroring Figma design patterns
-
-### 3. UX & Styling
-
-- 100% Figma-accurate dark theme
-- Tailwind CSS utility-first styling
-- Customized components, spacing, and typography from Figma
-- SVG icons handled cleanly (React components)
-- Modular and scalable component architecture
-
----
+- Fixtures dashboard: live and upcoming matches, league filters
+- Match detail pages: event timelines, lineups, summary
+- Favorites support (local state/hooks)
+- Polling for live match updates (configurable interval)
+- Responsive layout using Tailwind CSS
 
 ## Tech Stack
 
-- **Framework**: React + Vite
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **Routing**: React Router v6
-- **Data Fetching**: Custom hooks + fetch/async-await
-- **State Management**: React state + hooks
-- **Build**: Vite
+- React + Vite
+- TypeScript
+- Tailwind CSS
+- React Router
+- Axios (for HTTP requests)
 
 ---
 
-## API Usage
+## Getting Started
 
-### Fixtures / Upcoming Matches
+Prerequisites
+
+- Node.js 18+ (recommended)
+- npm or yarn
+
+Install
+
+```bash
+npm install
+```
+
+Run locally (development)
+
+```bash
+npm run dev
+```
+
+Build
+
+```bash
+npm run build
+```
+
+Preview production build
+
+```bash
+npm run preview
+```
+
+Lint
+
+```bash
+npm run lint
+```
+
+---
+
+## Available Scripts (from package.json)
+
+- `dev`: start Vite dev server
+- `build`: compile TypeScript and build with Vite
+- `preview`: preview production build
+- `lint`: run ESLint
+
+## Configuration / API
+
+The app points to TheSportsDB API. Key constants are in `src/constants/api.ts`:
+
+- `API_BASE_URL` — base API URL (default: https://www.thesportsdb.com/api/v1/json/3)
+- `DEFAULT_LEAGUE_ID` — default league used by the app
+- `LIVE_POLLING_INTERVAL` — polling interval (milliseconds) used to simulate live updates
+
+If you need to override the API URL or keys, update the constants or add env-driven configuration as needed.
+
+---
+
+## Project Structure (high level)
+
+- `src/components` — UI components (MatchCard, MatchesDashboard, MatchDetails, etc.)
+- `src/hooks` — reusable hooks (`useMatches`, `useLiveMatches`, `useFavorites`)
+- `src/constants` — API endpoints and theme constants
+- `src/services` — API service wrappers
+- `src/types` — TypeScript types and interfaces
+- `src/utils` — small utilities
+
+---
+
+## Contributing
+
+- Open issues or PRs for bug fixes and improvements.
+- Follow the existing code style (TypeScript, React hooks, Tailwind utilities).
+
+---
